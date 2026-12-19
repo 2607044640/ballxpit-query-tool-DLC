@@ -3,17 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BALL x PIT 进化图鉴</title>
-  <meta name="description" content="Ball x Pit 完整进化图鉴 - 矩阵/列表/图鉴三种视图">
-  
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KNF2CGY3Y2"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-KNF2CGY3Y2');
-  </script>
+  <title>BALL x PIT 进化图鉴（含 Risen Ballbylon DLC & Mod 扩展）</title>
+  <meta name="description" content="Ball x Pit 本地离线完整进化图鉴 - 含升天球比伦 DLC（颜色区分标记）与社区 Mod 索引">
   
   <style>
     /* ========== CSS 变量 ========== */
@@ -66,11 +57,8 @@
     /* ========== 头部 ========== */
     .header {
       background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
-      padding: 24px 20px;
+      padding: 10px 16px;
       border-bottom: 1px solid var(--border-color);
-      position: sticky;
-      top: 0;
-      z-index: 100;
       position: relative;
     }
 
@@ -80,26 +68,26 @@
 
     .header-tools {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       position: absolute;
-      right: 20px;
-      top: 20px;
+      right: 16px;
+      top: 10px;
     }
 
     .header h1 {
-      font-size: 28px;
+      font-size: 22px;
       font-weight: 700;
       background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      margin-bottom: 8px;
-      letter-spacing: 2px;
+      margin-bottom: 2px;
+      letter-spacing: 1.5px;
     }
 
     .header p {
       color: var(--text-secondary);
-      font-size: 14px;
+      font-size: 12px;
     }
 
     .lang-switch {
@@ -163,10 +151,10 @@
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       justify-content: center;
       align-items: center;
-      padding: 16px 20px;
+      padding: 8px 14px;
       background: var(--bg-secondary);
       border-bottom: 1px solid var(--border-color);
     }
@@ -237,8 +225,9 @@
 
     /* ========== 主内容区 ========== */
     .main-content {
-      padding: 20px;
-      max-width: 1600px;
+      padding: 8px 10px;
+      max-width: 100%;
+      width: 100%;
       margin: 0 auto;
     }
 
@@ -251,10 +240,10 @@
       display: block;
     }
 
-    /* ========== 矩阵视图 ========== */
+    /* ========== 矩阵视图 (默认自适应满屏，无需缩放/横向滚动) ========== */
     .matrix-wrapper {
-      overflow: hidden;
-      padding-bottom: 20px;
+      overflow-x: hidden;
+      padding-bottom: 12px;
       width: 100%;
     }
 
@@ -264,26 +253,53 @@
       border: 2px solid #4a5a6a;
       table-layout: fixed;
       width: 100%;
-      max-width: 1564px;
+      min-width: 0;
     }
 
     .matrix-table th,
     .matrix-table td {
-      width: 68px;
-      height: 68px;
+      width: calc(100% / 26);
+      min-width: 0;
+      height: clamp(34px, 3.0vw, 52px);
       text-align: center;
       vertical-align: middle;
-      font-size: 10px;
+      font-size: clamp(7.5px, 0.58vw, 10px);
       position: relative;
       border: 1px solid #2a3a4a;
+      overflow: hidden;
+      padding: 1px;
     }
 
     .matrix-table th {
       background: var(--bg-tertiary);
       color: var(--text-secondary);
       font-weight: 600;
-      padding: 4px;
+      padding: 2px 1px;
       border: 1px solid #3a4a5a;
+    }
+
+    /* 切换为「放大浏览」模式时恢复宽大单元格 */
+    body.matrix-zoomed .matrix-wrapper {
+      overflow-x: auto;
+    }
+    body.matrix-zoomed .matrix-table {
+      width: auto;
+      min-width: 1500px;
+    }
+    body.matrix-zoomed .matrix-table th,
+    body.matrix-zoomed .matrix-table td {
+      width: 58px;
+      min-width: 58px;
+      height: 64px;
+      font-size: 10px;
+    }
+    body.matrix-zoomed .matrix-table th img {
+      width: 34px;
+      height: 34px;
+    }
+    body.matrix-zoomed .matrix-cell img {
+      width: 38px;
+      height: 38px;
     }
 
     /* 第一行和第一列的表头加粗边框 */
@@ -315,17 +331,18 @@
     }
 
     .matrix-table th img {
-      width: 36px;
-      height: 36px;
+      width: clamp(18px, 1.75vw, 28px);
+      height: clamp(18px, 1.75vw, 28px);
       object-fit: contain;
       display: block;
-      margin: 0 auto 2px;
-      border-radius: 4px;
+      margin: 0 auto 1px;
+      border-radius: 3px;
     }
 
     .matrix-table th span {
       display: block;
-      font-size: 10px;
+      font-size: clamp(7.5px, 0.55vw, 9.5px);
+      line-height: 1.1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -335,7 +352,7 @@
       background: var(--bg-secondary);
       cursor: pointer;
       transition: var(--transition-fast);
-      padding: 4px;
+      padding: 2px 1px;
     }
 
     .matrix-cell:hover {
@@ -354,18 +371,19 @@
     }
 
     .matrix-cell img {
-      width: 40px;
-      height: 40px;
+      width: clamp(20px, 1.95vw, 32px);
+      height: clamp(20px, 1.95vw, 32px);
       object-fit: contain;
       display: block;
       margin: 0 auto;
-      border-radius: 4px;
+      border-radius: 3px;
     }
 
     .matrix-cell .cell-name {
-      font-size: 10px;
+      font-size: clamp(7px, 0.52vw, 9px);
+      line-height: 1.1;
       color: var(--text-secondary);
-      margin-top: 2px;
+      margin-top: 1px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1947,8 +1965,9 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      gap: 6px;
       justify-content: center;
-      padding: 12px 20px;
+      padding: 6px 14px;
       background: var(--bg-tertiary);
       border-bottom: 1px solid var(--border-color);
     }
@@ -2000,6 +2019,285 @@
         padding: 3px 8px;
       }
     }
+
+    /* ========== DLC / Mod 颜色标记与图例 ========== */
+    :root {
+      --dlc-color: #f59e0b;
+      --dlc-bright: #fbbf24;
+      --dlc-bg: rgba(245, 158, 11, 0.14);
+      --dlc-bg-strong: rgba(245, 158, 11, 0.24);
+      --mod-color: #06b6d4;
+      --mod-bright: #22d3ee;
+      --mod-bg: rgba(6, 182, 212, 0.12);
+    }
+
+    .source-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: linear-gradient(90deg, rgba(20, 27, 34, 0.98), rgba(38, 28, 14, 0.55), rgba(14, 34, 42, 0.55));
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .legend-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-right: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .legend-dot.base { background: #58a6ff; }
+    .legend-dot.dlc { background: var(--dlc-bright); box-shadow: 0 0 6px var(--dlc-color); }
+    .legend-dot.mod { background: var(--mod-bright); box-shadow: 0 0 6px var(--mod-color); }
+
+    .source-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .source-btn {
+      padding: 5px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .source-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .source-btn.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #fff;
+    }
+
+    .source-btn[data-source="dlc"] {
+      border-color: rgba(245, 158, 11, 0.6);
+      color: var(--dlc-bright);
+    }
+
+    .source-btn[data-source="dlc"].active {
+      background: var(--dlc-color);
+      border-color: var(--dlc-bright);
+      color: #111827;
+    }
+
+    .source-btn[data-source="mod"] {
+      border-color: rgba(34, 211, 238, 0.55);
+      color: var(--mod-bright);
+    }
+
+    .source-btn[data-source="mod"].active {
+      background: var(--mod-color);
+      border-color: var(--mod-bright);
+      color: #082f49;
+    }
+
+    /* 矩阵与卡片上的 DLC 金色高亮 */
+    .matrix-table th.is-dlc {
+      background: linear-gradient(180deg, rgba(120, 53, 15, 0.55), rgba(20, 27, 34, 0.95));
+      color: var(--dlc-bright);
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .matrix-table td.matrix-cell.is-dlc {
+      background: var(--dlc-bg);
+      border-color: rgba(245, 158, 11, 0.65);
+      box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.35);
+    }
+
+    .matrix-table td.matrix-cell.is-dlc:hover {
+      background: var(--dlc-bg-strong);
+      box-shadow: inset 0 0 0 2px var(--dlc-bright), 0 0 10px rgba(245, 158, 11, 0.4);
+    }
+
+    .matrix-table td.matrix-cell.is-dlc .cell-name {
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    .matrix-table th.dlc-divider-col,
+    .matrix-table td.dlc-divider-col {
+      border-left: 3px dashed var(--dlc-color) !important;
+    }
+
+    .matrix-table tr.dlc-divider-row th,
+    .matrix-table tr.dlc-divider-row td {
+      border-top: 3px dashed var(--dlc-color) !important;
+    }
+
+    .dlc-badge {
+      display: inline-block;
+      padding: 1px 5px;
+      margin-left: 4px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      background: var(--dlc-color);
+      color: #111827;
+      vertical-align: middle;
+      line-height: 1.3;
+    }
+
+    .matrix-cell .dlc-badge {
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      margin: 0;
+      padding: 0 2px;
+      font-size: 6.5px;
+      line-height: 1.25;
+      pointer-events: none;
+    }
+
+    .list-card.is-dlc {
+      border-color: rgba(245, 158, 11, 0.7);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.2);
+    }
+
+    .list-card.is-dlc .list-card-header {
+      background: linear-gradient(90deg, rgba(120, 53, 15, 0.45), var(--bg-tertiary));
+      border-bottom-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .combo-item.is-dlc {
+      background: rgba(245, 158, 11, 0.08);
+      border-radius: 6px;
+      padding: 8px 6px;
+    }
+
+    .combo-item.is-dlc .result {
+      color: var(--dlc-bright);
+    }
+
+    .gallery-item.is-dlc {
+      border-color: rgba(245, 158, 11, 0.75);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.14), var(--bg-secondary));
+      position: relative;
+    }
+
+    .gallery-item.is-dlc .dlc-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      margin: 0;
+    }
+
+    .advanced-card.is-dlc {
+      border-color: rgba(245, 158, 11, 0.8);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), var(--bg-secondary));
+    }
+
+    .strategy-card.is-dlc {
+      border-color: rgba(245, 158, 11, 0.8);
+    }
+
+    .strategy-card.is-dlc .strategy-header {
+      background: linear-gradient(90deg, rgba(120, 53, 15, 0.45), var(--bg-tertiary));
+    }
+
+    /* 社区 Mod 青色卡片 */
+    .mod-section {
+      margin-top: 28px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(8, 47, 73, 0.4), var(--bg-secondary));
+      border: 1px solid rgba(34, 211, 238, 0.45);
+    }
+
+    .mod-section .section-title {
+      color: var(--mod-bright);
+      border-bottom-color: rgba(34, 211, 238, 0.45);
+    }
+
+    .mod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .mod-card {
+      background: var(--bg-secondary);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .mod-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .mod-card h4 {
+      color: #cffafe;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .mod-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--mod-color);
+      color: #082f49;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mod-meta {
+      font-size: 11px;
+      color: var(--mod-bright);
+      margin-bottom: 6px;
+    }
+
+    .mod-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .offline-footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 16px 20px 28px;
+      border-top: 1px solid var(--border-color);
+      margin-top: 24px;
+    }
   </style>
 </head>
 <body>
@@ -2023,9 +2321,25 @@
     </div>
     <div class="header-content">
       <h1 data-i18n="title">BALL x PIT 进化图鉴</h1>
-      <p data-i18n="subtitle">完整进化组合参考</p>
+      <p>本地离线完整版 · 已扩展 <strong style="color:#fbbf24;">Risen Ballbylon DLC（升天球比伦）24 新球 + 23 基础被动 + 22 被动进化</strong>（全部真实图标）+ <strong style="color:#22d3ee;">社区 Mod 索引</strong></p>
     </div>
   </header>
+
+  <!-- 来源图例 & DLC 筛选栏 -->
+  <div class="source-bar" id="sourceBar">
+    <div class="legend-group">
+      <span class="legend-item"><span class="legend-dot base"></span>本体 (Base Game)</span>
+      <span class="legend-item"><span class="legend-dot dlc"></span><strong style="color:#fbbf24;">Risen Ballbylon DLC（金色高亮）</strong></span>
+      <span class="legend-item"><span class="legend-dot mod"></span><strong style="color:#22d3ee;">社区 Mod（青色标记）</strong></span>
+    </div>
+    <div class="source-filter-group">
+      <button class="source-btn active" data-source="all">全部来源</button>
+      <button class="source-btn" data-source="base">仅本体</button>
+      <button class="source-btn" data-source="dlc">仅 DLC (金色)</button>
+      <button class="source-btn" data-source="mod">社区 Mod (青色)</button>
+      <button class="source-btn" id="matrixFitToggle" type="button" title="切换自适应满屏 / 放大浏览">📐 当前：自适应满屏</button>
+    </div>
+  </div>
 
   <!-- 控制栏 -->
   <div class="controls">
@@ -2123,15 +2437,22 @@
       <div class="advanced-grid" id="passiveGrid"></div>
     </section>
 
+    <!-- 社区 Mod 扩展区 -->
+    <section class="mod-section" id="modSection">
+      <h3 class="section-title">🧩 社区热门 Mod 扩展索引（支持 Risen Ballbylon）</h3>
+      <p style="font-size:12px; color:#8b949e;">注：Mod 需前往 Nexus Mods 自行下载安装，此处以青色卡片汇总常用搭配与体验优化 Mod。</p>
+      <div class="mod-grid" id="modGrid"></div>
+    </section>
+
   </main>
 
-  <!-- 页脚统计 -->
-  <footer class="footer">
-    <span>📊 <span data-i18n="footerVisits">总访问量</span>: <span id="busuanzi_value_site_pv">--</span> <span data-i18n="footerTimes">次</span></span>
-    <span class="divider">|</span>
-    <span>👥 <span data-i18n="footerVisitors">总访客</span>: <span id="busuanzi_value_site_uv">--</span> <span data-i18n="footerPeople">人</span></span>
-    <span class="divider">|</span>
-    <span>📄 <span data-i18n="footerPageViews">本页浏览</span>: <span id="busuanzi_value_page_pv">--</span> <span data-i18n="footerTimes">次</span></span>
+  <!-- 离线页脚 -->
+  <footer class="offline-footer">
+    <span>📦 本地离线版（无外网依赖）</span>
+    <span> · </span>
+    <span style="color:#fbbf24;">金色 = Risen Ballbylon DLC（升天球比伦）</span>
+    <span> · </span>
+    <span style="color:#22d3ee;">青色 = 社区 Mod 扩展</span>
   </footer>
 
   <!-- 悬浮提示框 -->
@@ -2182,16 +2503,7 @@
   <script src="data/i18n.js"></script>
   <script src="data/gameData.js"></script>
   <script src="data/effectProperties.js"></script>
-  
-  <!-- 不蒜子访问统计 (只在 http/https 下加载, 避免 file:// 协议下超时) -->
-  <script>
-    if (location.protocol === 'http:' || location.protocol === 'https:') {
-      var s = document.createElement('script');
-      s.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
-      s.async = true;
-      document.head.appendChild(s);
-    }
-  </script>
+  <script src="data/dlcData.js"></script>
   
   <script>
     // ========== 从外部数据文件加载 ==========
@@ -2274,6 +2586,15 @@
 
     // ========== 当前筛选状态 ==========
     let currentFilter = 'all';
+    let currentSourceFilter = 'all'; // all | base | dlc | mod
+
+    function isDlcItem(item) {
+      return !!(item && item.dlc);
+    }
+
+    function dlcBadgeHtml(item) {
+      return isDlcItem(item) ? '<span class="dlc-badge" title="Risen Ballbylon DLC">DLC</span>' : '';
+    }
 
     // ========== 视图渲染状态追踪 ==========
     // 记录每个视图是否已渲染, 避免重复渲染
@@ -2343,7 +2664,11 @@
 
     // ========== 工具函数 ==========
     function getImg(filename) {
-      return IMG_BASE + (filename || 'ball_icon_bleed.png');
+      if (!filename) return IMG_BASE + 'ball_icon_bleed.png';
+      if (filename.startsWith('data:') || filename.startsWith('http://') || filename.startsWith('https://')) {
+        return filename;
+      }
+      return IMG_BASE + filename;
     }
 
     // 转义撇号, 仅用于内联 JavaScript 字符串
@@ -2645,10 +2970,13 @@
     // ========== 矩阵视图 ==========
     function renderMatrix() {
       let html = '<tr><th></th>';
+      const firstDlcIdx = BASE_BALLS.findIndex(isDlcItem);
       
       // 表头
-      BASE_BALLS.forEach(ball => {
-        html += `<th data-id="${ball.id}" data-type="base">
+      BASE_BALLS.forEach((ball, cIdx) => {
+        const dlc = isDlcItem(ball);
+        const cls = [dlc ? 'is-dlc' : '', (cIdx === firstDlcIdx && firstDlcIdx > 0) ? 'dlc-divider-col' : ''].filter(Boolean).join(' ');
+        html += `<th class="${cls}" data-id="${ball.id}" data-type="base" data-source="${dlc ? 'dlc' : 'base'}">
           ${imgHtml(ball.img, ball.name)}
           <span>${getName(ball)}</span>
         </th>`;
@@ -2656,22 +2984,27 @@
       html += '</tr>';
 
       // 表体
-      BASE_BALLS.forEach(rowBall => {
-        html += `<tr><th data-id="${rowBall.id}" data-type="base">
+      BASE_BALLS.forEach((rowBall, rIdx) => {
+        const rowDlc = isDlcItem(rowBall);
+        const trCls = (rIdx === firstDlcIdx && firstDlcIdx > 0) ? 'dlc-divider-row' : '';
+        html += `<tr class="${trCls}"><th class="${rowDlc ? 'is-dlc' : ''}" data-id="${rowBall.id}" data-type="base" data-source="${rowDlc ? 'dlc' : 'base'}">
           ${imgHtml(rowBall.img, rowBall.name)}
           <span>${getName(rowBall)}</span>
         </th>`;
 
-        BASE_BALLS.forEach(colBall => {
+        BASE_BALLS.forEach((colBall, cIdx) => {
           const evo = findEvolution(rowBall.id, colBall.id);
+          const divCls = (cIdx === firstDlcIdx && firstDlcIdx > 0) ? 'dlc-divider-col' : '';
           if (evo) {
-            html += `<td class="matrix-cell" data-evo="${evo.name}" data-type="evo">
+            const evoDlc = isDlcItem(evo);
+            html += `<td class="matrix-cell ${evoDlc ? 'is-dlc' : ''} ${divCls}" data-evo="${evo.name}" data-type="evo" data-source="${evoDlc ? 'dlc' : 'base'}">
+              ${dlcBadgeHtml(evo)}
               ${imgHtml(evo.img, evo.name)}
               <div class="cell-name">${getName(evo)}${evo.alt ? '*' : ''}</div>
             </td>`;
           }
           else {
-            html += `<td class="matrix-cell empty"></td>`;
+            html += `<td class="matrix-cell empty ${divCls}"></td>`;
           }
         });
 
@@ -2699,12 +3032,13 @@
       BASE_BALLS.forEach(baseBall => {
         const combos = EVOLUTIONS.filter(e => e.row === baseBall.id || e.col === baseBall.id);
         if (combos.length === 0) return;
+        const cardDlc = isDlcItem(baseBall);
 
-        html += `<div class="list-card">
+        html += `<div class="list-card ${cardDlc ? 'is-dlc' : ''}" data-source="${cardDlc ? 'dlc' : 'base'}">
           <div class="list-card-header">
             ${imgHtml(baseBall.img, baseBall.name)}
             <div>
-              <h3>${getName(baseBall)}</h3>
+              <h3>${getName(baseBall)}${dlcBadgeHtml(baseBall)}</h3>
               <div class="subtitle">${combos.length} ${combosText}</div>
             </div>
           </div>
@@ -2715,14 +3049,15 @@
           const partner = getBaseBall(partnerId);
           if (!partner) return;
           const tagsData = evo.tags ? evo.tags.map(t => t.id).join(',') : '';
+          const evoDlc = isDlcItem(evo);
 
-          html += `<div class="combo-item" data-evo="${evo.name}" data-tags="${tagsData}">
+          html += `<div class="combo-item ${evoDlc ? 'is-dlc' : ''}" data-evo="${evo.name}" data-tags="${tagsData}" data-source="${evoDlc ? 'dlc' : 'base'}">
             <div class="combo-text">
               ${imgHtml(baseBall.img, baseBall.name)}<span class="partner">${getName(baseBall)}</span>
               <span class="plus"> + </span>
               ${imgHtml(partner.img, partner.name)}<span class="partner">${getName(partner)}</span>
               <span class="arrow">→</span>
-              ${imgHtml(evo.img, evo.name)}<span class="result">${getName(evo)}${evo.alt ? '*' : ''}</span>
+              ${imgHtml(evo.img, evo.name)}<span class="result">${getName(evo)}${evo.alt ? '*' : ''}${dlcBadgeHtml(evo)}</span>
             </div>
           </div>`;
         });
@@ -2752,12 +3087,13 @@
       evoGroups.forEach((recipes, evoName) => {
         const firstEvo = recipes[0];
         const hasAlt = recipes.length > 1;
+        const cardDlc = isDlcItem(firstEvo);
 
-        html += `<div class="list-card">
+        html += `<div class="list-card ${cardDlc ? 'is-dlc' : ''}" data-source="${cardDlc ? 'dlc' : 'base'}">
           <div class="list-card-header">
             ${imgHtml(firstEvo.img, firstEvo.name)}
             <div>
-              <h3>${getName(firstEvo)}${hasAlt ? '*' : ''}</h3>
+              <h3>${getName(firstEvo)}${hasAlt ? '*' : ''}${dlcBadgeHtml(firstEvo)}</h3>
               <div class="subtitle">${recipes.length} ${recipesText}</div>
             </div>
           </div>
@@ -2768,14 +3104,15 @@
           const ball2 = getBaseBall(evo.col);
           if (!ball1 || !ball2) return;
           const tagsData = evo.tags ? evo.tags.map(t => t.id).join(',') : '';
+          const evoDlc = isDlcItem(evo);
 
-          html += `<div class="combo-item" data-evo="${evo.name}" data-tags="${tagsData}">
+          html += `<div class="combo-item ${evoDlc ? 'is-dlc' : ''}" data-evo="${evo.name}" data-tags="${tagsData}" data-source="${evoDlc ? 'dlc' : 'base'}">
             <div class="combo-text">
               ${imgHtml(ball1.img, ball1.name)}<span class="partner">${getName(ball1)}</span>
               <span class="plus"> + </span>
               ${imgHtml(ball2.img, ball2.name)}<span class="partner">${getName(ball2)}</span>
               <span class="arrow">→</span>
-              ${imgHtml(evo.img, evo.name)}<span class="result">${getName(evo)}</span>
+              ${imgHtml(evo.img, evo.name)}<span class="result">${getName(evo)}${dlcBadgeHtml(evo)}</span>
             </div>
           </div>`;
         });
@@ -2805,7 +3142,9 @@
       const tagsHtml = buildTagsHtml(item, 'mini');
       // 根据语言显示名称 (只显示当前语言)
       const displayName = getName(item);
-      return `<div class="gallery-item" ${dataAttr} data-type="${type}" data-tags="${tagsData}">
+      const dlc = isDlcItem(item);
+      return `<div class="gallery-item ${dlc ? 'is-dlc' : ''}" ${dataAttr} data-type="${type}" data-tags="${tagsData}" data-source="${dlc ? 'dlc' : 'base'}">
+        ${dlcBadgeHtml(item)}
         ${imgHtml(item.img, item.name)}
         <div class="item-name">${displayName}</div>
         ${tagsHtml ? `<div class="item-tags">${tagsHtml}</div>` : ''}
@@ -2930,14 +3269,15 @@
         </div>`;
       }).join('');
       
-      return `<div class="strategy-card" data-type="${strategy.type.id}">
+      const dlc = isDlcItem(strategy);
+      return `<div class="strategy-card ${dlc ? 'is-dlc' : ''}" data-type="${strategy.type.id}" data-source="${dlc ? 'dlc' : 'base'}">
         <div class="strategy-header">
           <div class="strategy-title">
             <div class="strategy-type-badge" style="background: ${strategy.type.color}20; color: ${strategy.type.color}">
               ${getTypeIcon(strategy.type.id)}
             </div>
             <div>
-              <div class="strategy-name">${name}</div>
+              <div class="strategy-name">${name}${dlcBadgeHtml(strategy)}</div>
             </div>
           </div>
           <div class="strategy-meta">
@@ -3101,10 +3441,11 @@
         materialsHtml += buildBaseMaterialsHtml(evo);
       }
       
-      return `<div class="advanced-card" data-evo="${evo.name}" data-type="evo" data-tags="${tagsData}">
+      const dlc = isDlcItem(evo);
+      return `<div class="advanced-card ${dlc ? 'is-dlc' : ''}" data-evo="${evo.name}" data-type="evo" data-tags="${tagsData}" data-source="${dlc ? 'dlc' : 'base'}">
         ${imgHtml(evo.img, evo.name)}
         <div class="advanced-card-info">
-          <h4>${getName(evo)}</h4>
+          <h4>${getName(evo)}${dlcBadgeHtml(evo)}</h4>
           ${materialsHtml}
           ${tagsHtml ? `<div class="tags-container">${tagsHtml}</div>` : ''}
         </div>
@@ -3126,12 +3467,31 @@
       return Array.from(merged.values());
     }
 
+    function renderCommunityMods() {
+      const modGrid = document.getElementById('modGrid');
+      if (!modGrid || !window.COMMUNITY_MODS) return;
+      modGrid.innerHTML = window.COMMUNITY_MODS.map(mod => {
+        const title = currentLang === 'en' ? mod.name : mod.nameCn;
+        const cat = currentLang === 'en' ? mod.category : mod.categoryCn;
+        const desc = currentLang === 'en' ? mod.desc : mod.descCn;
+        return `<div class="mod-card" data-source="mod">
+          <div class="mod-card-header">
+            <h4>${title}</h4>
+            <span class="mod-badge">MOD</span>
+          </div>
+          <div class="mod-meta">${mod.source} · ${cat}</div>
+          <div class="mod-desc">${desc}</div>
+        </div>`;
+      }).join('');
+    }
+
     function renderAdvancedSections() {
       // 合并同名进化的不同配方
       const mergedAdvanced = mergeEvolutionRecipes(ADVANCED_EVOLUTIONS);
       const mergedPassive = mergeEvolutionRecipes(PASSIVE_EVOLUTIONS);
       DOM.advancedGrid.innerHTML = mergedAdvanced.map(advancedCardHtml).join('');
       DOM.passiveGrid.innerHTML = mergedPassive.map(advancedCardHtml).join('');
+      renderCommunityMods();
     }
 
     // ========== 悬浮提示框 ==========
@@ -3471,7 +3831,13 @@
       DOM.modalOverlay.classList.remove('active');
     }
 
-    // ========== 筛选功能 ==========
+    // ========== 筛选功能（标签 + 来源联合筛选） ==========
+    function matchesSource(elSource) {
+      if (currentSourceFilter === 'all') return true;
+      if (currentSourceFilter === 'mod') return elSource === 'mod';
+      return (elSource || 'base') === currentSourceFilter;
+    }
+
     function applyFilter(filter) {
       currentFilter = filter;
       
@@ -3479,46 +3845,68 @@
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.filter === filter);
       });
+      document.querySelectorAll('.source-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.source === currentSourceFilter);
+      });
+
+      const modOnly = currentSourceFilter === 'mod';
+      const modSection = document.getElementById('modSection');
+      if (modSection) {
+        modSection.style.display = (currentSourceFilter === 'all' || modOnly) ? 'block' : 'none';
+      }
       
-      // 矩阵视图 - 根据标签筛选
+      // 矩阵视图 - 根据标签 + 来源筛选
       document.querySelectorAll('.matrix-cell:not(.empty)').forEach(cell => {
         const evo = getEvolution(cell.dataset.evo);
-        const match = filter === 'all' || (evo && matchesFilter(evo, filter));
-        cell.style.opacity = match ? '1' : '0.15';
+        const tagMatch = filter === 'all' || (evo && matchesFilter(evo, filter));
+        const srcMatch = !modOnly && matchesSource(cell.dataset.source);
+        cell.style.opacity = (tagMatch && srcMatch) ? '1' : '0.12';
+      });
+      document.querySelectorAll('.matrix-table th[data-source]').forEach(th => {
+        th.style.opacity = (!modOnly && matchesSource(th.dataset.source)) ? '1' : '0.3';
       });
       
       // 图鉴视图
       document.querySelectorAll('.gallery-item').forEach(item => {
         const tags = item.dataset.tags || '';
-        const match = filter === 'all' || tags.includes(filter);
-        item.style.display = match ? 'block' : 'none';
+        const tagMatch = filter === 'all' || tags.includes(filter);
+        const srcMatch = !modOnly && matchesSource(item.dataset.source);
+        item.style.display = (tagMatch && srcMatch) ? 'block' : 'none';
       });
       
       // 高级/被动区域
       document.querySelectorAll('.advanced-card').forEach(card => {
         const tags = card.dataset.tags || '';
-        const match = filter === 'all' || tags.includes(filter);
-        card.style.display = match ? 'flex' : 'none';
+        const tagMatch = filter === 'all' || tags.includes(filter);
+        const srcMatch = !modOnly && matchesSource(card.dataset.source);
+        card.style.display = (tagMatch && srcMatch) ? 'flex' : 'none';
+      });
+
+      // 策略卡片
+      document.querySelectorAll('.strategy-card').forEach(card => {
+        card.style.display = (!modOnly && matchesSource(card.dataset.source)) ? 'block' : 'none';
       });
       
       // 列表视图 - 根据内容匹配
       document.querySelectorAll('.list-card').forEach(card => {
         const combos = card.querySelectorAll('.combo-item');
-        
-        if (filter === 'all') {
-          // 显示全部时, 恢复所有组合项的显示
-          card.style.display = 'block';
-          combos.forEach(combo => {
-            combo.style.display = 'flex';
-          });
+        if (modOnly) {
+          card.style.display = 'none';
           return;
         }
         
-        // 检查卡片中的进化是否匹配
+        if (filter === 'all' && currentSourceFilter === 'all') {
+          card.style.display = 'block';
+          combos.forEach(combo => { combo.style.display = 'flex'; });
+          return;
+        }
+        
         let hasMatch = false;
         combos.forEach(combo => {
           const evo = getEvolution(combo.dataset.evo);
-          if (evo && matchesFilter(evo, filter)) {
+          const tagMatch = filter === 'all' || (evo && matchesFilter(evo, filter));
+          const srcMatch = matchesSource(combo.dataset.source);
+          if (tagMatch && srcMatch) {
             hasMatch = true;
             combo.style.display = 'flex';
           }
@@ -3790,6 +4178,27 @@
       // 视图切换
       document.querySelectorAll('.view-tab').forEach(tab => {
         tab.addEventListener('click', () => switchView(tab.dataset.view));
+      });
+
+      // 自适应满屏 / 放大浏览 切换
+      const fitBtn = document.getElementById('matrixFitToggle');
+      if (fitBtn) {
+        fitBtn.addEventListener('click', () => {
+          const zoomed = document.body.classList.toggle('matrix-zoomed');
+          fitBtn.textContent = zoomed ? '🔍 当前：放大浏览（点此回满屏）' : '📐 当前：自适应满屏';
+        });
+      }
+
+      // 来源筛选按钮 (全部 / 本体 / DLC / Mod)
+      document.querySelectorAll('.source-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSourceFilter = btn.dataset.source;
+          if (currentSourceFilter === 'mod') {
+            const modEl = document.getElementById('modSection');
+            if (modEl) modEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          applyFilter(currentFilter);
+        });
       });
 
       // 筛选按钮
