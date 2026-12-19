@@ -2290,6 +2290,65 @@
       line-height: 1.5;
     }
 
+    /* 高级进化：按每个中间球拆分展示其两个基础球 */
+    .recipe-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 6px;
+      padding: 6px 8px;
+      border-left: 2px solid var(--accent-primary);
+      background: rgba(88, 166, 255, 0.06);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .recipe-breakdown-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 11px;
+      line-height: 1.2;
+    }
+
+    .recipe-breakdown-row img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      border-radius: 3px;
+      vertical-align: middle;
+    }
+
+    .recipe-breakdown-row .rb-target {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .recipe-breakdown-row .rb-op {
+      color: var(--accent-primary);
+      font-weight: 700;
+      margin: 0 2px;
+    }
+
+    .recipe-breakdown-row .rb-part {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+    }
+
+    .recipe-breakdown-row .rb-or {
+      color: var(--text-muted);
+      font-size: 10px;
+      margin: 0 2px;
+    }
+
     .offline-footer {
       text-align: center;
       color: var(--text-muted);
@@ -2920,23 +2979,45 @@
       return materials;
     }
 
-    // 生成基础原料 HTML (仅高级进化使用)
+    // 生成拆分后的配方明细 HTML (不再合并为 ×2，明确展示每个中间球由哪两个球合成)
     function buildBaseMaterialsHtml(evo) {
-      const materials = getBaseMaterials(evo);
-      if (materials.size === 0) return '';
-      
-      let itemsHtml = '';
-      
-      materials.forEach(({ ball, count }) => {
-        const displayName = getName(ball);
-        itemsHtml += `<span class="base-material-item">
-          <img src="${getImg(ball.img)}" alt="${ball.name}">
-          <span>${displayName}</span>
-          <span class="count">×${count}</span>
-        </span>`;
+      if (!evo.components || evo.components.length === 0) return '';
+
+      const rows = [];
+      evo.components.forEach(compName => {
+        const baseBall = ballByName.get(compName);
+        if (baseBall) {
+          rows.push(`<div class="recipe-breakdown-row">
+            <span class="rb-target"><img src="${getImg(baseBall.img)}" alt="${baseBall.name}">${getName(baseBall)}</span>
+            <span class="rb-op" style="color:var(--text-muted); font-weight:400;">(${currentLang === 'en' ? 'Base' : '基础球'})</span>
+          </div>`);
+          return;
+        }
+
+        // 查找该中间进化球的全部配方 (可能有替代配方 alt)
+        const subRecipes = EVOLUTIONS.filter(e => e.name === compName);
+        const evolution = subRecipes[0] || evoByName.get(compName);
+        if (!evolution) return;
+
+        if (subRecipes.length > 0) {
+          const pairsHtml = subRecipes.map(r => {
+            const b1 = ballById.get(r.row);
+            const b2 = ballById.get(r.col);
+            const p1 = b1 ? `<span class="rb-part"><img src="${getImg(b1.img)}" alt="${b1.name}">${getName(b1)}</span>` : '';
+            const p2 = b2 ? `<span class="rb-part"><img src="${getImg(b2.img)}" alt="${b2.name}">${getName(b2)}</span>` : '';
+            return `${p1}<span class="rb-op">+</span>${p2}`;
+          }).join(`<span class="rb-or">${currentLang === 'en' ? 'or' : '或'}</span>`);
+
+          rows.push(`<div class="recipe-breakdown-row">
+            <span class="rb-target"><img src="${getImg(evolution.img)}" alt="${evolution.name}">${getName(evolution)}</span>
+            <span class="rb-op">=</span>
+            ${pairsHtml}
+          </div>`);
+        }
       });
-      
-      return `<div class="base-materials">${itemsHtml}</div>`;
+
+      if (rows.length === 0) return '';
+      return `<div class="recipe-breakdown">${rows.join('')}</div>`;
     }
 
     // 生成直接原料 HTML (进化球组件, 带图标)
